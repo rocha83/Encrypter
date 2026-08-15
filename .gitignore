@@ -4,4 +4,6 @@
 
 /Rochas.Encrypter/bin
 /Rochas.Encrypter/obj
+/Rochas.Encrypter.Tests/bin
+/Rochas.Encrypter.Tests/obj
 /.vs
