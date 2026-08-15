@@ -1,6 +1,6 @@
 # Rochas.Encrypter
 
-[English](#english) | [Português](#português) | [Español](#español) | [Deutsch](#deutsch) | [Français](#français)
+[English](#english) | [Português](#português) | [Español](#español) | [Français](#français) | [Deutsch](#deutsch)
 
 ---
 
@@ -270,97 +270,7 @@ string hash = encrypter.GenerateHexStringHash("data");
 
 ### Licencia
 
-Distribuido bajo la licencia GNU GPL v2. Consulte [LICENSE](LICENSE).
-
----
-
-## Deutsch
-
-**Rochas.Encrypter** ist ein Kryptografie- und Hashing-Werkzeug für .NET (zielt auf `netstandard2.1`). Es bietet symmetrische Verschlüsselung auf Basis des AES-GCM-Algorithmus, SHA-512-Hashing in mehreren Ausgabeformaten sowie die Erzeugung von Passwörtern und Prüfziffern.
-
-### Funktionen
-
-- **Symmetrische AES-GCM-Verschlüsselung** von Text, Byte-Arrays und `BitArray`-Inhalten, mit einer bei jeder Operation erzeugten zufälligen Nonce und einem Authentifizierungs-Tag.
-- **SHA-512-Hashing** als einfache Zeichenfolge, Base64 oder hexadezimal.
-- **Zusätzliches MD5-Hashing**, ebenfalls in Base64- und Hexadezimal-Varianten verfügbar.
-- **Passwortgenerierung** und **Prüfzifferngenerierung**.
-- Vollständig kompatibel mit .NET Standard 2.1.
-
-### Voraussetzungen
-
-Die Ver- und Entschlüsselungsmethoden erfordern einen kryptografischen Schlüssel, der als **Base64-Zeichenfolge** angegeben wird. Wenn der Schlüssel null, leer oder nur aus Leerzeichen besteht oder wenn eine Verschlüsselungsmethode ohne Schlüssel aufgerufen wird, wird eine `ArgumentNullException` ausgelöst.
-
-Erzeugen Sie einen 256-Bit-Schlüssel wie folgt:
-
-```csharp
-string cryptoKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
-```
-
-Bewahren Sie diesen Schlüssel an einem sicheren Ort auf (Secret Manager, Umgebungsvariable usw.). Mit einem Schlüssel verschlüsselte Daten können nicht mit einem anderen Schlüssel entschlüsselt werden.
-
-### Installation
-
-Fügen Sie das Paket zu Ihrem Projekt hinzu:
-
-```bash
-dotnet add package Rochas.Encrypter
-```
-
-### Schnellstart
-
-```csharp
-using Rochas.Security.Encryption;
-using System.Collections;
-using System.Security.Cryptography;
-using System.Text;
-
-// Generate a 256-bit Base64 crypto key and store it securely
-string cryptoKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
-
-// Create the encrypter with the crypto key
-using var encrypter = new Encrypter(cryptoKey);
-
-// Encrypt and decrypt text
-string encryptedText = encrypter.EncryptAsText("sensitive content");
-string decryptedText = encrypter.DecryptAsText(encryptedText);
-
-// Encrypt and decrypt byte arrays
-byte[] encryptedBytes = encrypter.EncryptAsBinary(Encoding.UTF8.GetBytes("binary data"));
-byte[] decryptedBytes = encrypter.DecryptAsBinary(encryptedBytes);
-
-// Encrypt and decrypt BitArray content
-var bits = new BitArray(new[] { true, false, true, false });
-byte[] encryptedBits = encrypter.EncryptBinary(bits, 4);
-BitArray decryptedBits = encrypter.DecryptBinary(encryptedBits, 4);
-
-// BitArray to Base64 string and back
-string encryptedBitString = encrypter.EncryptAsString(bits, 4);
-
-// SHA-512 hashes (do not require a crypto key)
-string hash = encrypter.GenerateHash("data");
-string base64Hash = encrypter.GenerateBase64Hash("data");
-string hexHash = encrypter.GenerateHexStringHash("data");
-
-// MD5 auxiliary hashes
-string auxHash = encrypter.GenerateAuxHash("data");
-string auxBase64Hash = encrypter.GenerateBase64AuxHash("data");
-string auxHexHash = encrypter.GenerateHexStringAuxHash("data");
-
-// Generate a password (8 characters) and verification digits (0 to 99998)
-string password = encrypter.GeneratePassword();
-int verifyDigits = encrypter.GenerateVerifyDigits();
-```
-
-Für reines Hashing können Sie auch den parameterlosen Konstruktor verwenden:
-
-```csharp
-using var encrypter = new Encrypter();
-string hash = encrypter.GenerateHexStringHash("data");
-```
-
-### Lizenz
-
-Verteilt unter der GNU-GPL-v2-Lizenz. Siehe [LICENSE](LICENSE).
+Distribuido bajo la licença GNU GPL v2. Consulte [LICENSE](LICENSE).
 
 ---
 
@@ -451,3 +361,93 @@ string hash = encrypter.GenerateHexStringHash("data");
 ### Licence
 
 Distribué sous la licence GNU GPL v2. Voir [LICENSE](LICENSE).
+
+---
+
+## Deutsch
+
+**Rochas.Encrypter** ist ein Kryptografie- und Hashing-Werkzeug für .NET (zielt auf `netstandard2.1`). Es bietet symmetrische Verschlüsselung auf Basis des AES-GCM-Algorithmus, SHA-512-Hashing in mehreren Ausgabeformaten sowie die Erzeugung von Passwörtern und Prüfziffern.
+
+### Funktionen
+
+- **Symmetrische AES-GCM-Verschlüsselung** von Text, Byte-Arrays und `BitArray`-Inhalten, mit einer bei jeder Operation erzeugten zufälligen Nonce und einem Authentifizierungs-Tag.
+- **SHA-512-Hashing** als einfache Zeichenfolge, Base64 oder hexadezimal.
+- **Zusätzliches MD5-Hashing**, ebenfalls in Base64- und Hexadezimal-Varianten verfügbar.
+- **Passwortgenerierung** und **Prüfzifferngenerierung**.
+- Vollständig kompatibel mit .NET Standard 2.1.
+
+### Voraussetzungen
+
+Die Ver- und Entschlüsselungsmethoden erfordern einen kryptografischen Schlüssel, der als **Base64-Zeichenfolge** angegeben wird. Wenn der Schlüssel null, leer oder nur aus Leerzeichen besteht oder wenn eine Verschlüsselungsmethode ohne Schlüssel aufgerufen wird, wird eine `ArgumentNullException` ausgelöst.
+
+Erzeugen Sie einen 256-Bit-Schlüssel wie folgt:
+
+```csharp
+string cryptoKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
+```
+
+Bewahren Sie diesen Schlüssel an einem sicheren Ort auf (Secret Manager, Umgebungsvariable usw.). Mit einem Schlüssel verschlüsselte Daten können nicht mit einem anderen Schlüssel entschlüsselt werden.
+
+### Installation
+
+Fügen Sie das Paket zu Ihrem Projekt hinzu:
+
+```bash
+dotnet add package Rochas.Encrypter
+```
+
+### Schnellstart
+
+```csharp
+using Rochas.Security.Encryption;
+using System.Collections;
+using System.Security.Cryptography;
+using System.Text;
+
+// Generate a 256-bit Base64 crypto key and store it securely
+string cryptoKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
+
+// Create the encrypter with the crypto key
+using var encrypter = new Encrypter(cryptoKey);
+
+// Encrypt and decrypt text
+string encryptedText = encrypter.EncryptAsText("sensitive content");
+string decryptedText = encrypter.DecryptAsText(encryptedText);
+
+// Encrypt and decrypt byte arrays
+byte[] encryptedBytes = encrypter.EncryptAsBinary(Encoding.UTF8.GetBytes("binary data"));
+byte[] decryptedBytes = encrypter.DecryptAsBinary(encryptedBytes);
+
+// Encrypt and decrypt BitArray content
+var bits = new BitArray(new[] { true, false, true, false });
+byte[] encryptedBits = encrypter.EncryptBinary(bits, 4);
+BitArray decryptedBits = encrypter.DecryptBinary(encryptedBits, 4);
+
+// BitArray to Base64 string and back
+string encryptedBitString = encrypter.EncryptAsString(bits, 4);
+
+// SHA-512 hashes (do not require a crypto key)
+string hash = encrypter.GenerateHash("data");
+string base64Hash = encrypter.GenerateBase64Hash("data");
+string hexHash = encrypter.GenerateHexStringHash("data");
+
+// MD5 auxiliary hashes
+string auxHash = encrypter.GenerateAuxHash("data");
+string auxBase64Hash = encrypter.GenerateBase64AuxHash("data");
+string auxHexHash = encrypter.GenerateHexStringAuxHash("data");
+
+// Generate a password (8 characters) and verification digits (0 to 99998)
+string password = encrypter.GeneratePassword();
+int verifyDigits = encrypter.GenerateVerifyDigits();
+```
+
+Für reines Hashing können Sie auch den parameterlosen Konstruktor verwenden:
+
+```csharp
+using var encrypter = new Encrypter();
+string hash = encrypter.GenerateHexStringHash("data");
+```
+
+### Lizenz
+
+Verteilt unter der GNU-GPL-v2-Lizenz. Siehe [LICENSE](LICENSE).
