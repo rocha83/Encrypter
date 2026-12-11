@@ -19,6 +19,7 @@ namespace Rochas.Security.Encryption
 
         public Encrypter()
         {
+            _cryptoKey = Array.Empty<byte>();
         }
 
         public Encrypter(string cryptoKey)
@@ -202,7 +203,7 @@ namespace Rochas.Security.Encryption
 
         private void EnsureCryptoKey()
         {
-            if (_cryptoKey == null)
+            if (_cryptoKey == null || _cryptoKey.Length == 0)
                 throw new ArgumentNullException("Crypto config key");
         }
 
